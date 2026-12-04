@@ -2,7 +2,6 @@ const express = require('express');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
 
 // Import dữ liệu sản phẩm
 const products = require('./data/products');
