@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>QUẢN LÝ SẢN PHẨM</h1>
+    </header>
+
+    <main>
+
+        <section class="search-box">
+            <h2>Tìm kiếm sản phẩm</h2>
+
+            <form action="/search" method="GET">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Nhập tên sản phẩm..."
+                    required
+                >
+                <button type="submit">Tìm kiếm</button>
+            </form>
+        </section>
+
+        <section class="search-box">
+            <h2>Lọc sản phẩm theo giá</h2>
+
+            <form action="/filter" method="GET">
+                <input
+                    type="number"
+                    name="maxPrice"
+                    placeholder="Nhập giá tối đa..."
+                    min="0"
+                    required
+                >
+                <button type="submit">Lọc giá</button>
+            </form>
+        </section>
+
+        <section class="product-section">
+
+            <h2 id="page-title">Danh sách sản phẩm</h2>
+
+            <div id="product-list">
+                Đang tải dữ liệu...
+            </div>
+
+        </section>
+
+        <p><a href="/">Quay lại trang chủ</a></p>
+
+    </main>
+
+    <script>
+
+        const productList = document.getElementById('product-list');
+        const pageTitle = document.getElementById('page-title');
+
+        // Hiển thị bảng sản phẩm
+        function displayProducts(products) {
+
+            if (!Array.isArray(products) || products.length === 0) {
+                productList.innerHTML = '<p>Không tìm thấy sản phẩm!</p>';
+                return;
+            }
+
+            let html = `
+                <table>
+                    <tr>
+                        <th>Mã sản phẩm</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Danh mục</th>
+                        <th>Chi tiết</th>
+                    </tr>
+            `;
+
+            products.forEach(p => {
+                html += `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.name}</td>
+                        <td>${p.price.toLocaleString('vi-VN')} đ</td>
+                        <td>${p.category}</td>
+                        <td>
+                            <a href="/products/${p.id}">Xem chi tiết</a>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</table>';
+
+            productList.innerHTML = html;
+        }
+
+        // Hiển thị chi tiết sản phẩm
+        function displayDetail(p) {
+
+            pageTitle.innerText = 'CHI TIẾT SẢN PHẨM';
+
+            productList.innerHTML = `
+                <table>
+                    <tr>
+                        <th>Mã sản phẩm</th>
+                        <td>${p.id}</td>
+                    </tr>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <td>${p.name}</td>
+                    </tr>
+                    <tr>
+                        <th>Giá</th>
+                        <td>${p.price.toLocaleString('vi-VN')} đ</td>
+                    </tr>
+                    <tr>
+                        <th>Danh mục</th>
+                        <td>${p.category}</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px;">
+                    <a href="/products">Quay lại danh sách sản phẩm</a>
+                </p>
+            `;
+        }
+
+        // Hiển thị lỗi
+        function displayError(message) {
+            productList.innerHTML = `<p>${message}</p>`;
+        }
+
+        // Xử lý các đường dẫn
+        async function loadPage() {
+
+            const path = window.location.pathname;
+            const params = new URLSearchParams(window.location.search);
+
+            let api = '/api/products';
+
+            try {
+
+                // Trang chi tiết
+                if (/^\/products\/\d+$/.test(path)) {
+
+                    const id = path.split('/')[2];
+
+                    pageTitle.innerText = 'CHI TIẾT SẢN PHẨM';
+
+                    api = `/api/products/${id}`;
+
+                    const response = await fetch(api);
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        return displayError(data.message);
+                    }
+
+                    return displayDetail(data);
+                }
+
+                // Trang tìm kiếm
+                if (path === '/search') {
+
+                    const name = params.get('name');
+
+                    pageTitle.innerText = 'KẾT QUẢ TÌM KIẾM';
+
+                    api = `/api/search?name=${encodeURIComponent(name || '')}`;
+                }
+
+                // Trang lọc giá
+                else if (path === '/filter') {
+
+                    const maxPrice = params.get('maxPrice');
+
+                    pageTitle.innerText = 'KẾT QUẢ LỌC SẢN PHẨM';
+
+                    api = `/api/filter?maxPrice=${encodeURIComponent(maxPrice || '')}`;
+                }
+
+                // Trang chủ và danh sách sản phẩm
+                else {
+
+                    pageTitle.innerText = 'DANH SÁCH SẢN PHẨM';
+                }
+
+                const response = await fetch(api);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    return displayError(data.message);
+                }
+
+                displayProducts(data);
+
+            } catch (error) {
+
+                displayError('Không thể tải dữ liệu sản phẩm!');
+                console.error(error);
+
+            }
+        }
+
+        loadPage();
+
+    </script>
+
+</body>
+</html>
