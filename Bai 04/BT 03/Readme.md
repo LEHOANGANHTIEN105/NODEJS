@@ -188,7 +188,7 @@ https://he-thong-giam-sat-truy-cap.onrender.com
 
 **Ảnh minh chứng triển khai thành công:**
 
-![Render Deploy Success](images/08_RenderDeploySuccess.png.png)
+![Render Deploy Success](images/08_RenderDeploySuccess.png)
 
 ### 4.4. Quan sát Server Logs
 
