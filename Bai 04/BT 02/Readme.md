@@ -169,9 +169,9 @@ Sau khi triển khai thành công, ứng dụng có thể truy cập thông qua 
 
 https://nodejs-1zw0.onrender.com
 
-Ảnh minh chứng triển khai thành công được lưu trong thư mục `screenshots` với tên:
+Ảnh minh chứng triển khai thành công 
 
-`11_RenderDeploySuccess.png`
+![Render Deploy Success](images/11_RenderDeploySuccess.png)
 
 ## 5. Kết luận
 
