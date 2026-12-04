@@ -1,4 +1,4 @@
-# BÀI 02 - XÂY DỰNG ỨNG DỤNG QUẢN LÝ SẢN PHẨM
+# BÀI 02 - XÂY DỰNG WEBSITE TRA CỨU SẢN PHẨM
 
 ## 1. Giới thiệu
 
@@ -58,7 +58,7 @@ node app.js
 Kết quả hiển thị trong Terminal:
 
 ```text
-Ứng dụng đang chạy tại http://localhost:3000
+Server chạy tại http://localhost:3000
 ```
 
 ### Bước 6: Kiểm tra các chức năng
@@ -93,7 +93,7 @@ http://localhost:3000/search?name=ABC
 
 **8. Kiểm tra đường dẫn không tồn tại:**
 
-http://localhost:3000/duong-dan-khong-ton-tai
+http://localhost:3000/404
 
 ### Bước 7: Hình ảnh kết quả
 
@@ -167,7 +167,7 @@ Sau khi triển khai thành công, ứng dụng có thể truy cập thông qua 
 
 **Link ứng dụng:**
 
-Dán đường link Render sau khi Deploy thành công tại đây.
+https://nodejs-1zw0.onrender.com
 
 Ảnh minh chứng triển khai thành công được lưu trong thư mục `screenshots` với tên:
 
