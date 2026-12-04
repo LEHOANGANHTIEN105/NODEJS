@@ -1,10 +1,6 @@
 # BÀI 02 - XÂY DỰNG WEBSITE TRA CỨU SẢN PHẨM
 
-## 1. Giới thiệu
-
-Xây dựng ứng dụng quản lý sản phẩm bằng Node.js và Express.js.
-
-Ứng dụng sử dụng HTML và CSS để thiết kế giao diện, hiển thị danh sách sản phẩm và thực hiện các chức năng:
+## 1. Các chức năng chính:
 
 - Hiển thị danh sách sản phẩm.
 - Xem chi tiết sản phẩm theo ID.
