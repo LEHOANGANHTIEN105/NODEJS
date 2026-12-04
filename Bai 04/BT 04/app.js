@@ -90,6 +90,11 @@ app.post('/tinh-diem', (req, res, next) => {
     }
 });
 
+// Xử lý favicon không tồn tại
+app.get('/favicon.ico', (req, res) => {
+    res.status(204).end();
+});
+
 // Middleware xử lý đường dẫn không tồn tại
 app.use((req, res, next) => {
     const error = new Error('Không tìm thấy trang yêu cầu!');
