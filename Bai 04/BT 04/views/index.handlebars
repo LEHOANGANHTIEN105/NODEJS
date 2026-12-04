@@ -1,0 +1,58 @@
+<div class="container">
+    <div class="header">
+        <h1>QUẢN LÝ ĐIỂM HỌC TẬP</h1>
+        <p>Ứng dụng tính điểm trung bình và xếp loại sinh viên</p>
+    </div>
+
+    <div class="form-box">
+        <h2>NHẬP THÔNG TIN SINH VIÊN</h2>
+
+        {{#if error}}
+            <div class="error-message">{{error}}</div>
+        {{/if}}
+
+        <form action="/tinh-diem" method="POST">
+
+            <label>Họ và tên:</label>
+            <input type="text" name="hoTen"
+                placeholder="Nhập họ và tên sinh viên" required>
+
+            <label>Điểm thường xuyên (20%):</label>
+            <input type="number" name="diemTX"
+                min="0" max="10" step="0.1"
+                placeholder="Nhập điểm thường xuyên" required>
+
+            <label>Điểm giữa kỳ (30%):</label>
+            <input type="number" name="diemGK"
+                min="0" max="10" step="0.1"
+                placeholder="Nhập điểm giữa kỳ" required>
+
+            <label>Điểm cuối kỳ (50%):</label>
+            <input type="number" name="diemCK"
+                min="0" max="10" step="0.1"
+                placeholder="Nhập điểm cuối kỳ" required>
+
+            <button type="submit">TÍNH ĐIỂM TRUNG BÌNH</button>
+        </form>
+    </div>
+
+    {{#if ketQua}}
+    <div class="result-box">
+        <h2>KẾT QUẢ HỌC TẬP</h2>
+
+        <p><strong>Họ và tên:</strong> {{ketQua.hoTen}}</p>
+        <p><strong>Điểm thường xuyên:</strong> {{ketQua.diemTX}}</p>
+        <p><strong>Điểm giữa kỳ:</strong> {{ketQua.diemGK}}</p>
+        <p><strong>Điểm cuối kỳ:</strong> {{ketQua.diemCK}}</p>
+
+        <div class="average">
+            <span>ĐIỂM TRUNG BÌNH</span>
+            <h1>{{ketQua.dtb}}</h1>
+        </div>
+
+        <div class="classification">
+            XẾP LOẠI: {{ketQua.xepLoai}}
+        </div>
+    </div>
+    {{/if}}
+</div>
