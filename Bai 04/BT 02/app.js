@@ -104,6 +104,8 @@ app.use((req, res) => {
 });
 
 // Khởi động server
-app.listen(PORT, () => {
-    console.log(`Server chạy tại http://localhost:${PORT}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server đang chạy tại cổng ${PORT}`);
 });
