@@ -90,7 +90,7 @@ http://localhost:3000/admin
 
 **7. Kiểm tra trạng thái HTTP 404:**
 
-http://localhost:3000/abc
+http://localhost:3000/404
 
 ### Bước 7: Hình ảnh kết quả
 
