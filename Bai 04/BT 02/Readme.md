@@ -99,16 +99,16 @@ http://localhost:3000/404
 
 Các ảnh minh chứng được lưu trong thư mục `screenshots`.
 
-1. `01_CauTrucThuMuc.png`
-2. `02_KhoiTaoDuAn.png`
-3. `03_CaiDatExpress.png`
-4. `04_ChayServer.png`
-5. `05_DanhSachSanPham.png`
-6. `06_ChiTietSanPham.png`
-7. `07_TimKiemSanPham.png`
-8. `08_LocSanPham.png`
-9. `09_KhongTimThaySanPham.png`
-10. `10_Loi404.png`
+1. ![Cấu trúc thư mục](images/01_CauTrucThuMuc.png)
+2. ![Cấu trúc thư mục](images/02_KhoiTaoDuAn.png)
+3. ![Cấu trúc thư mục](images/03_CaiDatExpress.png)
+4. ![Cấu trúc thư mục](images/04_ChayServer.png)
+5. ![Cấu trúc thư mục](images/05_DanhSachSanPham.png)
+6. ![Cấu trúc thư mục](images/06_ChiTietSanPham.png)
+7. ![Cấu trúc thư mục](images/07_TimKiemSanPham.png)
+8. ![Cấu trúc thư mục](images/08_LocSanPham.png)
+9. ![Cấu trúc thư mục](images/09_KhongTimThaySanPham.png)
+10. ![Cấu trúc thư mục](images/10_Loi404.png)
 
 ## 3. Khảo sát các dịch vụ Hosting miễn phí
 
