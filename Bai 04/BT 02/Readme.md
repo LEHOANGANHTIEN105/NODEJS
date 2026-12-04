@@ -99,16 +99,45 @@ http://localhost:3000/404
 
 Các ảnh minh chứng được lưu trong thư mục `images`.
 
-1. ![Cấu trúc thư mục](images/01_CauTrucThuMuc.png)
-2. ![Khởi tạo dự án](images/02_KhoiTaoDuAn.png)
-3. ![Cài đặt Express](images/03_CaiDatExpress.png)
-4. ![Cấu trúc thư mục](images/04_ChayServer.png)
-5. ![Cấu trúc thư mục](images/05_DanhSachSanPham.png)
-6. ![Cấu trúc thư mục](images/06_ChiTietSanPham.png)
-7. ![Cấu trúc thư mục](images/07_TimKiemSanPham.png)
-8. ![Cấu trúc thư mục](images/08_LocSanPham.png)
-9. ![Cấu trúc thư mục](images/09_KhongTimThaySanPham.png)
-10. ![Cấu trúc thư mục](images/10_Loi404.png)
+1. Cấu trúc thư mục:
+
+![Cấu trúc thư mục](images/01_CauTrucThuMuc.png)
+
+3. Khởi tạo dự án:
+
+![Khởi tạo dự án](images/02_KhoiTaoDuAn.png)
+
+4.  Cài đặt Express:
+
+![Cài đặt Express](images/03_CaiDatExpress.png)
+
+5. Chạy server:
+
+![Chạy Server](images/04_ChayServer.png)
+
+6. Danh sách sản phẩm:
+
+![Danh sách sản phẩm](images/05_DanhSachSanPham.png)
+
+7. Chi tiết sản phẩm:
+
+![Chi tiết sản phẩm](images/06_ChiTietSanPham.png)
+
+8. Tìm kiếm sản phẩm:
+
+![Tìm kiếm sản phẩm](images/07_TimKiemSanPham.png)
+
+9. Lọc sản phẩm:
+
+![Lọc sản phẩm](images/08_LocSanPham.png)
+
+10. Không tìm thấy sản phẩm:
+
+![Không tìm thấy sản phẩm](images/09_KhongTimThaySanPham.png)
+
+11. Lỗi 404:
+
+![Lỗi 404](images/10_Loi404.png)
 
 ## 3. Khảo sát các dịch vụ Hosting miễn phí
 
