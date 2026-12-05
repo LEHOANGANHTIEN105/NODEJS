@@ -1,9 +1,9 @@
 const express = require('express');
 const path = require('path');
 
-const sachRoutes = require('./routes/sachRoutes');
 const logger = require('./middleware/logger');
 const errorHandler = require('./middleware/errorHandler');
+const sachRoutes = require('./routes/sachRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,21 +18,31 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(logger);
 
-// Routes
-app.use('/', sachRoutes);
-
-// Trang không tìm thấy
-app.use((req, res) => {
-  res.status(404).render('error', {
-    title: '404 - Không tìm thấy trang',
-    message: 'Địa chỉ bạn truy cập không tồn tại.'
-  });
+// Chia sẻ query cho EJS
+app.use((req, res, next) => {
+    res.locals.query = req.query;
+    next();
 });
 
-// Xử lý lỗi
+// Trang chủ
+app.get('/', (req, res) => {
+    res.redirect('/sach');
+});
+
+// Routes quản lý sách
+app.use('/sach', sachRoutes);
+
+// Xử lý đường dẫn không tồn tại
+app.use((req, res, next) => {
+    const err = new Error('Đường dẫn bạn truy cập không tồn tại!');
+    err.status = 404;
+    next(err);
+});
+
+// Middleware xử lý lỗi
 app.use(errorHandler);
 
-// Khởi động server
+// Khởi chạy server
 app.listen(PORT, () => {
-  console.log(`Server đang chạy tại http://localhost:${PORT}`);
+    console.log(`Server đang chạy tại http://localhost:${PORT}`);
 });
