@@ -1,0 +1,573 @@
+
+/* ==============================
+   CÀI ĐẶT CHUNG
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F7F1E8;
+    color: #493222;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==============================
+   HEADER
+============================== */
+.header {
+    background: #493222;
+    color: #FFFCF7;
+    padding: 12px 4%;
+}
+
+.header-content {
+    max-width: 1500px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.header nav {
+    display: flex;
+    gap: 22px;
+}
+
+.header nav a {
+    color: #F7F1E8;
+    font-size: 13px;
+}
+
+.header nav a:hover {
+    color: #D9B995;
+}
+
+/* ==============================
+   KHUNG NỘI DUNG
+============================== */
+.container {
+    width: 96%;
+    max-width: 1500px;
+    margin: 12px auto;
+    padding: 0 10px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.eyebrow {
+    color: #A87950;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+
+h1 {
+    font-size: 27px;
+    color: #493222;
+}
+
+.sub-heading {
+    color: #897765;
+    margin-top: 3px;
+    font-size: 13px;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: #65452F;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #493222;
+}
+
+.btn-light {
+    background: #E9D9C5;
+    color: #493222;
+}
+
+.btn-light:hover {
+    background: #D9C3A9;
+}
+
+.btn-edit {
+    background: #78845B;
+    color: white;
+}
+
+.btn-delete {
+    background: #B85C4A;
+    color: white;
+}
+
+/* ==============================
+   TÌM KIẾM
+============================== */
+.search-box {
+    background: #FFFCF7;
+    padding: 9px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(73, 50, 34, 0.05);
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #E1D2C0;
+    border-radius: 7px;
+    background: #FFFCF7;
+    color: #493222;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: #A87950;
+    box-shadow: 0 0 0 2px rgba(168, 121, 80, 0.12);
+}
+
+/* ==============================
+   DANH SÁCH SÁCH
+============================== */
+.result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.result-heading h2 {
+    font-size: 18px;
+}
+
+.result-heading span {
+    color: #897765;
+    font-size: 12px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.book-card {
+    background: #FFFCF7;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E9D9C5;
+    box-shadow: 0 3px 10px rgba(73, 50, 34, 0.05);
+    transition: transform 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+}
+
+.book-cover {
+    height: 140px;
+    background: #E9D9C5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    color: #A87950;
+    background: #E9D9C5;
+}
+
+.book-info {
+    padding: 9px;
+}
+
+.book-category {
+    display: inline-block;
+    background: #E9D9C5;
+    color: #65452F;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.book-info h3 {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+    min-height: 35px;
+}
+
+.author {
+    color: #897765;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.book-meta {
+    font-size: 11px;
+    color: #65452F;
+    margin-bottom: 2px;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.card-actions form {
+    display: inline;
+}
+
+.card-actions .btn {
+    padding: 6px 8px;
+    font-size: 10px;
+}
+
+/* ==============================
+   FORM THÊM / SỬA SÁCH
+============================== */
+.form-container {
+    max-width: 650px;
+    margin: 10px auto 30px;
+    background: #FFFCF7;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(73, 50, 34, 0.07);
+}
+
+.back-link {
+    display: inline-block;
+    color: #A87950;
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-heading {
+    margin-bottom: 20px;
+}
+
+.form-heading p:last-child {
+    color: #897765;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.book-form .form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group small {
+    display: block;
+    color: #897765;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* ==============================
+   XEM TRƯỚC ẢNH
+============================== */
+.image-preview {
+    background: #F7F1E8;
+    border: 1px dashed #C9AE90;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.image-preview p {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.image-preview img {
+    max-width: 180px;
+    max-height: 220px;
+    object-fit: contain;
+    margin: 10px auto;
+    border-radius: 8px;
+}
+
+.image-preview span {
+    color: #897765;
+    font-size: 12px;
+}
+
+.preview-visible {
+    display: block;
+}
+
+.preview-hidden {
+    display: none;
+}
+
+.preview-text-visible {
+    display: inline-block;
+}
+
+.preview-text-hidden {
+    display: none;
+}
+
+/* ==============================
+   CHI TIẾT SÁCH
+============================== */
+.detail-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    background: #FFFCF7;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(73, 50, 34, 0.06);
+}
+
+.detail-image {
+    min-height: 320px;
+    background: #E9D9C5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: contain;
+}
+
+.detail-info h1 {
+    margin-bottom: 12px;
+}
+
+.detail-list {
+    margin-top: 15px;
+}
+
+.detail-list p {
+    padding: 9px 0;
+    border-bottom: 1px solid #E9D9C5;
+}
+
+/* ==============================
+   TRẠNG THÁI TRỐNG
+============================== */
+.empty-state {
+    background: #FFFCF7;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 14px;
+}
+
+.empty-state div {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #897765;
+    margin: 10px 0 18px;
+}
+
+/* ==============================
+   THÔNG BÁO
+============================== */
+.success-message,
+.error-message {
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.success-message {
+    background: #E8F0DF;
+    color: #52633B;
+}
+
+.error-message {
+    background: #F8E4DF;
+    color: #A34436;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+.footer {
+    text-align: center;
+    padding: 13px;
+    background: #493222;
+    color: #E9D9C5;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* ==============================
+   MÀN HÌNH NHỎ HƠN
+============================== */
+@media (max-width: 1100px) {
+    .book-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .book-cover {
+        height: 135px;
+    }
+}
+
+@media (max-width: 800px) {
+    .book-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .detail-card {
+        grid-template-columns: 230px 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book-cover {
+        height: 130px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-container {
+        padding: 18px;
+    }
+
+    .detail-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .detail-image {
+        max-width: 280px;
+        width: 100%;
+        margin: auto;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}

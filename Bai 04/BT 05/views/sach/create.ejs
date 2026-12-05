@@ -1,0 +1,151 @@
+<%- include('../layout/header') %>
+
+<div class="form-container">
+
+    <a href="/sach" class="back-link">
+        ← Quay lại danh sách
+    </a>
+
+    <div class="form-heading">
+        <p class="eyebrow">BOOK CORNER</p>
+        <h1>Thêm sách mới</h1>
+        <p>Điền thông tin để thêm sách vào thư viện.</p>
+    </div>
+
+    <% if (loi) { %>
+        <div class="error-message"><%= loi %></div>
+    <% } %>
+
+    <form action="/sach/them" method="POST" class="book-form">
+
+        <div class="form-group">
+            <label>Mã sách *</label>
+            <input
+                type="text"
+                name="maSach"
+                value="<%= sach.maSach || '' %>"
+                placeholder="Ví dụ: S011"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tên sách *</label>
+            <input
+                type="text"
+                name="ten"
+                value="<%= sach.ten || '' %>"
+                placeholder="Nhập tên sách"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tác giả *</label>
+            <input
+                type="text"
+                name="tacGia"
+                value="<%= sach.tacGia || '' %>"
+                placeholder="Nhập tên tác giả"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Thể loại *</label>
+            <input
+                type="text"
+                name="theLoai"
+                value="<%= sach.theLoai || '' %>"
+                placeholder="Ví dụ: Văn học"
+                required
+            >
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Năm xuất bản *</label>
+                <input
+                    type="number"
+                    name="namXB"
+                    min="0"
+                    value="<%= sach.namXB ?? '' %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Số lượng *</label>
+                <input
+                    type="number"
+                    name="soLuong"
+                    min="0"
+                    value="<%= sach.soLuong ?? '' %>"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Link ảnh bìa sách</label>
+            <input
+                type="url"
+                name="hinhAnh"
+                id="hinhAnh"
+                value="<%= sach.hinhAnh || '' %>"
+                placeholder="https://example.com/anh-bia.jpg"
+            >
+            <small>Dán đường link ảnh trực tiếp.</small>
+        </div>
+
+        <div class="image-preview">
+            <p>Xem trước ảnh bìa</p>
+            <img id="preview" src="" alt="Ảnh xem trước" style="display:none;">
+            <span id="previewText">Chưa có ảnh</span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Lưu sách
+            </button>
+
+            <a href="/sach" class="btn btn-light">Hủy</a>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const inputAnh = document.getElementById('hinhAnh');
+    const preview = document.getElementById('preview');
+    const previewText = document.getElementById('previewText');
+
+    inputAnh.addEventListener('input', function () {
+        const url = this.value.trim();
+
+        if (url) {
+            preview.src = url;
+            preview.style.display = 'block';
+            previewText.style.display = 'none';
+        } else {
+            preview.style.display = 'none';
+            previewText.style.display = 'block';
+        }
+    });
+
+    preview.addEventListener('error', function () {
+        preview.style.display = 'none';
+        previewText.textContent = 'Không thể tải ảnh từ link này';
+        previewText.style.display = 'block';
+    });
+
+    preview.addEventListener('load', function () {
+        previewText.style.display = 'none';
+    });
+</script>
+
+</main>
+</body>
+</html>

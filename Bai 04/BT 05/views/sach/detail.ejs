@@ -1,0 +1,91 @@
+<%- include('../layout/header') %>
+
+<a href="/sach" class="back-link">
+    ← Quay lại danh sách
+</a>
+
+<div class="detail-card">
+
+    <div class="detail-image">
+
+        <% if (sach.hinhAnh) { %>
+
+            <img
+                src="<%= sach.hinhAnh %>"
+                alt="<%= sach.ten %>"
+                onerror="this.style.display='none'; document.getElementById('detailNoImage').style.display='flex';"
+            >
+
+            <div
+                id="detailNoImage"
+                class="no-image"
+                style="display:none;"
+            >
+                📖
+            </div>
+
+        <% } else { %>
+
+            <div class="no-image">📖</div>
+
+        <% } %>
+
+    </div>
+
+    <div class="detail-info">
+
+        <p class="eyebrow">THÔNG TIN SÁCH</p>
+
+        <h1><%= sach.ten %></h1>
+
+        <span class="book-category">
+            <%= sach.theLoai %>
+        </span>
+
+        <div class="detail-list">
+
+            <p><strong>Mã sách:</strong> <%= sach.maSach %></p>
+
+            <p><strong>Tác giả:</strong> <%= sach.tacGia %></p>
+
+            <p><strong>Thể loại:</strong> <%= sach.theLoai %></p>
+
+            <p><strong>Năm xuất bản:</strong> <%= sach.namXB %></p>
+
+            <p><strong>Số lượng:</strong> <%= sach.soLuong %> cuốn</p>
+
+        </div>
+
+        <div class="form-actions">
+
+            <a
+                href="/sach/<%= sach.maSach %>/sua"
+                class="btn btn-edit"
+            >
+                Sửa thông tin
+            </a>
+
+            <form
+                action="/sach/<%= sach.maSach %>/xoa"
+                method="POST"
+                onsubmit="return confirm('Bạn có chắc muốn xóa sách này không?')"
+            >
+                <button type="submit" class="btn btn-delete">
+                    Xóa sách
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<footer class="footer">
+    <p>BOOK CORNER © 2026</p>
+</footer>
+
+</body>
+</html>

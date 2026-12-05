@@ -1,0 +1,161 @@
+<%- include('../layout/header') %>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">THƯ VIỆN CỦA BẠN</p>
+        <h1>Quản lý sách</h1>
+        <p class="sub-heading">
+            Quản lý và lưu trữ những cuốn sách yêu thích.
+        </p>
+    </div>
+
+    <a href="/sach/them" class="btn btn-primary">
+        + Thêm sách
+    </a>
+</section>
+
+<% if (query.thongbao) { %>
+    <div class="success-message">
+        <% if (query.thongbao === 'them') { %>
+            Thêm sách thành công!
+        <% } else if (query.thongbao === 'sua') { %>
+            Cập nhật sách thành công!
+        <% } else if (query.thongbao === 'xoa') { %>
+            Xóa sách thành công!
+        <% } %>
+    </div>
+<% } %>
+
+<section class="search-box">
+    <form action="/sach/tim-kiem" method="GET" class="search-form">
+        <input
+            type="text"
+            name="name"
+            placeholder="Tìm theo tên sách, mã sách hoặc tác giả..."
+            value="<%= tuKhoa %>"
+        >
+
+        <button type="submit" class="btn btn-primary">
+            Tìm kiếm
+        </button>
+
+        <a href="/sach" class="btn btn-light">Làm mới</a>
+    </form>
+</section>
+
+<div class="result-heading">
+    <h2>Danh sách sách</h2>
+    <span><%= danhSachSach.length %> cuốn sách</span>
+</div>
+
+<% if (danhSachSach.length > 0) { %>
+
+    <div class="book-grid">
+
+        <% danhSachSach.forEach(sach => { %>
+
+            <article class="book-card">
+
+                <a href="/sach/<%= sach.maSach %>" class="book-cover">
+
+                    <% if (sach.hinhAnh) { %>
+                        <img
+                            src="<%= sach.hinhAnh %>"
+                            alt="<%= sach.ten %>"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                        <div class="no-image" style="display:none;">
+                            📖
+                        </div>
+                    <% } else { %>
+                        <div class="no-image">📖</div>
+                    <% } %>
+
+                </a>
+
+                <div class="book-info">
+
+                    <span class="book-category">
+                        <%= sach.theLoai %>
+                    </span>
+
+                    <h3>
+                        <a href="/sach/<%= sach.maSach %>">
+                            <%= sach.ten %>
+                        </a>
+                    </h3>
+
+                    <p class="author">
+                        Tác giả: <%= sach.tacGia %>
+                    </p>
+
+                    <p class="book-meta">
+                        Mã sách: <%= sach.maSach %>
+                    </p>
+
+                    <p class="book-meta">
+                        Năm xuất bản: <%= sach.namXB %>
+                    </p>
+
+                    <p class="book-meta">
+                        Số lượng:
+                        <strong><%= sach.soLuong %></strong>
+                    </p>
+
+                    <div class="card-actions">
+
+                        <a
+                            href="/sach/<%= sach.maSach %>"
+                            class="btn btn-light"
+                        >
+                            Chi tiết
+                        </a>
+
+                        <a
+                            href="/sach/<%= sach.maSach %>/sua"
+                            class="btn btn-edit"
+                        >
+                            Sửa
+                        </a>
+
+                        <form
+                            action="/sach/<%= sach.maSach %>/xoa"
+                            method="POST"
+                            onsubmit="return confirm('Bạn có chắc muốn xóa sách này không?')"
+                        >
+                            <button type="submit" class="btn btn-delete">
+                                Xóa
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+            </article>
+
+        <% }) %>
+
+    </div>
+
+<% } else { %>
+
+    <div class="empty-state">
+        <div>📚</div>
+        <h3>Không tìm thấy sách</h3>
+        <p>Hãy thử nhập từ khóa khác hoặc thêm sách mới.</p>
+        <a href="/sach/them" class="btn btn-primary">
+            Thêm sách
+        </a>
+    </div>
+
+<% } %>
+
+</main>
+
+<footer class="footer">
+    <p>BOOK CORNER © 2026 - Website quản lý sách MVC</p>
+</footer>
+
+</body>
+</html>

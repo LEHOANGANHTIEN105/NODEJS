@@ -1,0 +1,185 @@
+
+<%- include('../layout/header') %>
+
+<div class="form-container">
+
+    <a href="/sach" class="back-link">
+        ← Quay lại danh sách
+    </a>
+
+    <div class="form-heading">
+        <p class="eyebrow">BOOK CORNER</p>
+        <h1>Cập nhật sách</h1>
+        <p>Chỉnh sửa thông tin sách trong thư viện.</p>
+    </div>
+
+    <% if (loi) { %>
+        <div class="error-message"><%= loi %></div>
+    <% } %>
+
+    <form
+        action="/sach/<%= sach.maSach %>/sua"
+        method="POST"
+        class="book-form"
+    >
+
+        <div class="form-group">
+            <label>Mã sách</label>
+            <input
+                type="text"
+                value="<%= sach.maSach %>"
+                disabled
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tên sách *</label>
+            <input
+                type="text"
+                name="ten"
+                value="<%= sach.ten %>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Tác giả *</label>
+            <input
+                type="text"
+                name="tacGia"
+                value="<%= sach.tacGia %>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Thể loại *</label>
+            <input
+                type="text"
+                name="theLoai"
+                value="<%= sach.theLoai %>"
+                required
+            >
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Năm xuất bản *</label>
+                <input
+                    type="number"
+                    name="namXB"
+                    min="0"
+                    value="<%= sach.namXB %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Số lượng *</label>
+                <input
+                    type="number"
+                    name="soLuong"
+                    min="0"
+                    value="<%= sach.soLuong %>"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Link ảnh bìa sách</label>
+
+            <input
+                type="url"
+                name="hinhAnh"
+                id="hinhAnh"
+                value="<%= sach.hinhAnh || '' %>"
+                placeholder="https://example.com/anh-bia.jpg"
+            >
+
+            <small>
+                Dán đường link ảnh trực tiếp để cập nhật ảnh bìa.
+            </small>
+        </div>
+
+        <div class="image-preview">
+
+            <p>Xem trước ảnh bìa</p>
+
+            <img
+                id="preview"
+                src="<%= sach.hinhAnh || '' %>"
+                alt="Ảnh bìa sách"
+                class="<%= sach.hinhAnh ? 'preview-visible' : 'preview-hidden' %>"
+            >
+
+            <span
+                id="previewText"
+                class="<%= sach.hinhAnh ? 'preview-text-hidden' : 'preview-text-visible' %>"
+            >
+                Chưa có ảnh
+            </span>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                Cập nhật
+            </button>
+
+            <a href="/sach" class="btn btn-light">
+                Hủy
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const inputAnh = document.getElementById('hinhAnh');
+    const preview = document.getElementById('preview');
+    const previewText = document.getElementById('previewText');
+
+    // Hiển thị ảnh khi nhập link
+    inputAnh.addEventListener('input', function () {
+
+        const url = this.value.trim();
+
+        if (url) {
+            previewText.style.display = 'none';
+            preview.style.display = 'block';
+            preview.src = url;
+        } else {
+            preview.removeAttribute('src');
+            preview.style.display = 'none';
+            previewText.textContent = 'Chưa có ảnh';
+            previewText.style.display = 'block';
+        }
+    });
+
+    // Khi ảnh không tải được
+    preview.addEventListener('error', function () {
+        preview.style.display = 'none';
+        previewText.textContent = 'Không thể tải ảnh từ link này';
+        previewText.style.display = 'block';
+    });
+
+    // Khi ảnh tải thành công
+    preview.addEventListener('load', function () {
+        preview.style.display = 'block';
+        previewText.style.display = 'none';
+    });
+</script>
+
+</main>
+
+<footer class="footer">
+    <p>BOOK CORNER © 2026</p>
+</footer>
+
+</body>
+</html>
