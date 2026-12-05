@@ -143,7 +143,7 @@ Các ảnh minh chứng được lưu trong thư mục `images`.
 
 **7. Server Logs trên Render:**
 
-![Server Logs](images/07_ServerLogsRender.png)
+![Server Logs](images/07_RenderDeploy.png)
 
 ---
 
