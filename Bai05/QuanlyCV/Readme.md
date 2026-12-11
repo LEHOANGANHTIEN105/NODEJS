@@ -30,30 +30,6 @@ Xây dựng REST API quản lý công việc cá nhân bằng Node.js, Express.j
 | priority | Mức độ ưu tiên |
 | status | Trạng thái công việc |
 
-### 4. Cấu trúc thư mục
-
-```text
-NodeJS/
-└── Bai05/
-    └── QuanlyCV/
-        ├── config/
-        │   └── db.js
-        ├── controllers/
-        │   └── taskController.js
-        ├── models/
-        │   └── Task.js
-        ├── routes/
-        │   └── taskRoutes.js
-        ├── images/
-        ├── .env
-        ├── .gitignore
-        ├── package.json
-        ├── package-lock.json
-        ├── server.js
-        └── README.md
-```
-
----
 
 # II. HƯỚNG DẪN CHẠY ỨNG DỤNG TRÊN MÁY CÁ NHÂN (LOCALHOST)
 
