@@ -136,7 +136,7 @@ Collection: `tasks`
 
 **API 4 – PUT: Cập nhật công việc**
 
-<img src="images/06-api-put" width="500">
+<img src="images/06-api-put.png" width="500">
 
 **API 5 – DELETE: Xóa công việc**
 
@@ -266,7 +266,7 @@ https://quanlycv-il5y.onrender.com
 
 **Đường link kiểm thử API:**
 
-`[URL RENDER]/api/tasks`
+https://quanlycv-il5y.onrender.com/api/tasks
 
 **Ảnh minh chứng triển khai:**
 
